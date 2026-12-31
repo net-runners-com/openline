@@ -216,7 +216,7 @@ CHATEVENT を相手の画面から消す公開手段は存在せず、editMessag
 | image | ✓ | `originalContentUrl` + `previewImageUrl` を URL 指定、アップロード不要 |
 | video | ✓ | URL 指定 |
 | audio | ✓ | URL + `duration` ms |
-| sticker | ✓ | packageId + stickerId。**自分が所有してないパックも送信成功**（例: 11537/52002734） |
+| sticker | ✓ | packageId + stickerId。**所有パックのみ**（未所有は `USER_NOT_STICKER_OWNER`。11537 は所有済みだった。2026-12-21 実測、talk.sendMessage も同じ）。`STK=<pkg>/<id>` で指定 |
 | location | ✓ | title/address/latitude/longitude |
 | imagemap | ✗ | `'messages' is invalid.` デフォルト LIFF の scope に含まれてない模様。自前 LIFF 登録で解決可能 |
 | template (buttons) | ✓ | **Bot 専用機能**。thumbnailImageUrl + title + text + actions |

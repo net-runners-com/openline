@@ -38,3 +38,9 @@ dist/
 
 # OS
 .DS_Store
+
+# Cloudflare 資格情報 (cfauth)。絶対にコミットしない
+.cfauth/
+
+# wrangler のローカル状態
+.wrangler/

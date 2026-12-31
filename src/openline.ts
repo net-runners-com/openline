@@ -54,6 +54,8 @@ const SCRIPTS: Record<string, { path: string; desc: string; group: string }> = {
 	// write
 	"send": { path: "src/write/send.ts", desc: "メッセージ送信", group: "write" },
 	"send-location": { path: "src/write/send-location.ts", desc: "位置情報メッセージ送信", group: "write" },
+	"board-card": { path: "src/write/board-card.ts", desc: "共有ボード(liff-board)を開くカードを送信", group: "write" },
+	"send-image": { path: "src/write/send-image.ts", desc: "画像ファイルを OBS 直アップロードで送信 (PNG 透過維持狙い)", group: "write" },
 	"send-flex": { path: "src/write/send-flex.ts", desc: "Flex 送信(talk 直叩き、個人アカ不可)", group: "write" },
 	"send-liff-flex": { path: "src/write/send-liff-flex.ts", desc: "LIFF 経由 Flex 送信 (個人アカOK, 複数preset)", group: "write" },
 	"send-liff-all": { path: "src/write/send-liff-all.ts", desc: "LIFF 経由で全 10 タイプを batch 送信", group: "write" },

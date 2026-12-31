@@ -77,8 +77,8 @@ const PRESETS: Record<string, any> = {
 	},
 	sticker: {
 		type: "sticker",
-		packageId: "11537",
-		stickerId: "52002734",
+		packageId: process.env.STK?.split("/")[0] ?? "11537", // STK=<packageId>/<stickerId> で上書き
+		stickerId: process.env.STK?.split("/")[1] ?? "52002734",
 	},
 	location: {
 		type: "location",
