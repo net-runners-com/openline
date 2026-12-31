@@ -26,10 +26,10 @@ const r: any = await talk.getChatEffectMetaList({ categories: CATS });
 const dump = JSON.parse(JSON.stringify(r, (_k, v) => typeof v === "bigint" ? v.toString() : v));
 if (opt.json) { console.log(JSON.stringify(dump, null, 2)); process.exit(0); }
 
-const effects: any[] = dump?.chatEffectMetas ?? dump?.effects ?? [];
+const effects: any[] = Array.isArray(dump) ? dump : (dump?.chatEffectMetas ?? dump?.effects ?? []);
 console.log(`チャットエフェクト ${effects.length} 件`);
 for (const e of effects) {
-	const kw = e?.keywords ?? e?.triggers ?? [];
+	const kw = e?.keywords ?? e?.contentMetadataTag ?? [];
 	const name = e?.name ?? e?.effectName ?? "?";
 	const cat = e?.category ?? "?";
 	console.log(`  [${cat}] ${name}`.padEnd(40) + `  keywords: ${JSON.stringify(kw).slice(0, 120)}`);

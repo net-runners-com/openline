@@ -1,0 +1,15 @@
+name = "liff-board"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# LINE Developers で LIFF アプリを作ったら、その LIFF ID を入れて再デプロイする
+LIFF_ID = ""
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

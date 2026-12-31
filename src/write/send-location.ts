@@ -68,11 +68,15 @@ console.log(`lat/lng:  ${lat}, ${lng}`);
 console.log(`地図:     https://maps.google.com/?q=${lat},${lng}`);
 if (!opt.yes) { console.log("[dry-run] 送信するには --yes を付けてください。"); process.exit(0); }
 
+// E2EE で LOCATION を送る時は text を undefined にして location struct を直接渡す。
+// linejs の encryptE2EEMessage は data が object かつ contentType=LOCATION の時だけ
+// encryptE2EELocationMessage ルートに入り、location を保持したまま暗号化する。
+// text があると `text || location` で text 側が優先されて LOCATION struct が落ちる。
 await talk.sendMessage({
 	to,
-	text: `${opt.title}\n${opt.addr || `${lat},${lng}`}`.trim(),
 	location: { title: opt.title, address: opt.addr || `${lat},${lng}`, latitude: lat, longitude: lng },
-	e2ee: process.env.ENC !== "0",   // 相手が E2EE 必須なら true が必要(linejs が鍵共有を処理)
+	contentType: "LOCATION" as any,
+	e2ee: process.env.ENC !== "0",
 } as any);
 console.log(`送信しました → ${name}`);
 process.exit(0);

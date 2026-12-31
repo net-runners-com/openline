@@ -81,7 +81,9 @@ bun run src/openline.ts help                      # コマンド一覧
 | [send-location](./src/write/send-location.ts) | 位置情報メッセージ送信 (CoreLocationCLI 自動連携) |
 | [send-flex](./src/write/send-flex.ts) | Flex を `talk.sendMessage` で送信 (個人アカは拒否される参考実装) |
 | [send-liff-flex](./src/write/send-liff-flex.ts) | **LIFF 経由で Flex 送信 (個人アカOK)**。preset: hello/rich/schedule/chatevent |
-| [send-liff-all](./src/write/send-liff-all.ts) | LIFF 経由で 10 タイプを batch 送信 (image/video/audio/sticker/template/flex 等) |
+| [send-liff-all](./src/write/send-liff-all.ts) | LIFF 経由で 10 タイプを batch 送信 (image/video/audio/sticker/template/flex 等)。`STK=<pkg>/<id>` でスタンプ指定 (所有パックのみ) |
+| [send-image](./src/write/send-image.ts) | 画像を OBS に直アップロードして送信 (PNG 透過維持、GIF は gif として送る) |
+| [board-card](./src/write/board-card.ts) | 共有ボード ([liff-board](./liff-board/)) を開く「▶ 遊ぶ」カードを送信 |
 | [send-reply](./src/write/send-reply.ts) | Reply + Mention 対応送信 |
 | [route-send](./src/write/route-send.ts) | 相手ごとに送信元アカを切替 (**Multi Profile 代替**) |
 | [unsend](./src/write/unsend.ts) | 自分の送信取消 (24 時間以内) |
@@ -134,5 +136,16 @@ POLL=15 bun run src/openline.ts inbox --json  # 15秒ごとに getMessageBoxes(u
 - サブアカウント本体: Pixel_8 エミュ内に置く。`-no-snapshot-save` は禁止 (セッション破損)
 - 送信系は原則 dry-run を既定、`--yes` 明示で初めて反映
 - 認証ファイルは `.gitignore` 済み。コミット前に `git status` を確認
+
+## liff-board (LINE 内で開くリアルタイム共有ボード)
+
+トークのカード → タップで LINE 内にページが開く → 付箋のドラッグが全員の画面にリアルタイム同期 (Cloudflare Workers + Durable Objects)。
+
+```bash
+cd liff-board && npx wrangler deploy     # LIFF 登録後は wrangler.toml の LIFF_ID を設定して再デプロイ
+bun run src/write/board-card.ts <mid>     # カードを送る (LIFF_ID=<id> を付けるとボトムシートで開く)
+```
+
+ボトムシート (Compact/Tall) と「結果をトークに送る」(`liff.sendMessages`) は LIFF アプリ登録 (LINE ログインチャネル、scope: `profile`, `chat_message.write`) が必要。
 
 API/プロトコル仕様の検証結果・LIFF 経由の裏技メッセージ送信・LINE の乗っ取り経路と防御・CHATEVENT 削除の不可能性 等は [docs/notes.md](./docs/notes.md) にまとめている。
